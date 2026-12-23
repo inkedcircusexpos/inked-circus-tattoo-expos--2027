@@ -12,154 +12,48 @@
 <link rel="stylesheet" href="style.css">
 
 <style>
-/* INKED CIRCUS SLIDER ADDITIONS */
-.ic-hero-slider {
-  position:absolute;
-  inset:0;
-  overflow:hidden;
-  z-index:0;
-}
-.ic-hero-slide {
-  position:absolute;
-  inset:0;
-  opacity:0;
-  transition:opacity 1s ease;
-}
-.ic-hero-slide.active {opacity:1;}
-.ic-hero-slide img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  filter:brightness(.38);
-}
-.hero-overlay {z-index:1;pointer-events:none;}
-.hero-content,.hero-bottom {position:relative;z-index:2;}
-.ic-hero-controls {
-  position:absolute;
-  z-index:3;
-  bottom:65px;
-  right:35px;
-  display:flex;
-  gap:10px;
-}
-.ic-arrow {
-  width:44px;
-  height:44px;
-  border:1px solid #aaa;
-  border-radius:50%;
-  color:white;
-  background:#171717;
-  font-size:23px;
-  cursor:pointer;
-}
-.ic-arrow:hover {background:#d62828;}
-.ic-dots {
-  display:flex;
-  justify-content:center;
-  gap:9px;
-  margin-top:18px;
-}
-.ic-dot {
-  width:9px;
-  height:9px;
-  border:0;
-  border-radius:50%;
-  background:#777;
-  cursor:pointer;
-}
-.ic-dot.active {background:#e32929;width:25px;border-radius:8px;}
+.ic-hero-slider{position:absolute;inset:0;overflow:hidden;z-index:0}
+.ic-hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
+.ic-hero-slide.active{opacity:1}
+.ic-hero-slide img{width:100%;height:100%;object-fit:cover;filter:brightness(.38)}
+.hero-overlay{z-index:1;pointer-events:none}
+.hero-content,.hero-bottom{position:relative;z-index:2}
+.ic-hero-controls{position:absolute;z-index:3;bottom:65px;right:35px;display:flex;gap:10px}
+.ic-arrow{width:44px;height:44px;border:1px solid #aaa;border-radius:50%;color:white;background:#171717;font-size:23px;cursor:pointer}
+.ic-arrow:hover{background:#d62828}
+.ic-dots{display:flex;justify-content:center;gap:9px;margin-top:18px}
+.ic-dot{width:9px;height:9px;border:0;border-radius:50%;background:#777;cursor:pointer}
+.ic-dot.active{background:#e32929;width:25px;border-radius:8px}
 
-/* CITY SLIDER */
-.ic-city-slider {
-  position:relative;
-  overflow:hidden;
-  width:100%;
-  padding:10px 0 25px;
-}
-.ic-city-track {
-  display:flex;
-  transition:transform .5s ease;
-  will-change:transform;
-}
-.ic-city-slide {
-  flex:0 0 33.333%;
-  padding:12px;
-  box-sizing:border-box;
-}
-.ic-city-card {
-  height:100%;
-  min-height:340px;
-  position:relative;
-  overflow:hidden;
-  background:#151515;
-  border:1px solid #444;
-  border-radius:8px;
-}
-.ic-city-card img {
-  width:100%;
-  height:230px;
-  object-fit:cover;
-  display:block;
-  transition:transform .5s;
-}
-.ic-city-card:hover img {transform:scale(1.06);}
-.ic-city-info {padding:17px;}
-.ic-city-info p {
-  color:#e34a4a;
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:1px;
-}
-.ic-city-info h3 {
-  font-family:Anton,sans-serif;
-  font-size:26px;
-  margin:8px 0;
-}
-.ic-city-info span {
-  font-size:13px;
-  color:#bbb;
-  display:block;
-  min-height:32px;
-}
-.ic-city-info a {
-  display:inline-block;
-  margin-top:15px;
-  color:#fff;
-  text-decoration:none;
-  font-weight:700;
-}
-.ic-city-info a:hover {color:#ef4444;}
-.ic-city-controls {
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:20px;
-  margin:15px 0;
-}
-.ic-city-controls .ic-arrow {
-  width:48px;
-  height:48px;
-}
-.ic-city-counter {
-  color:#bbb;
-  font-size:13px;
-  letter-spacing:2px;
-}
+.ic-city-slider{position:relative;overflow:hidden;width:100%;padding:10px 0 25px}
+.ic-city-track{display:flex;transition:transform .5s ease;will-change:transform}
+.ic-city-slide{flex:0 0 33.333%;padding:12px;box-sizing:border-box}
+.ic-city-card{height:100%;min-height:340px;position:relative;overflow:hidden;background:#151515;border:1px solid #444;border-radius:8px}
+.ic-city-card img{width:100%;height:230px;object-fit:cover;display:block;transition:transform .5s}
+.ic-city-card:hover img{transform:scale(1.06)}
+.ic-city-info{padding:17px}
+.ic-city-info p{color:#e34a4a;font-size:12px;font-weight:700;letter-spacing:1px}
+.ic-city-info h3{font-family:Anton,sans-serif;font-size:26px;margin:8px 0}
+.ic-city-info span{font-size:13px;color:#bbb;display:block;min-height:32px}
+.ic-city-info a{display:inline-block;margin-top:15px;color:#fff;text-decoration:none;font-weight:700}
+.ic-city-info a:hover{color:#ef4444}
+.ic-city-controls{display:flex;justify-content:center;align-items:center;gap:20px;margin:15px 0}
+.ic-city-controls .ic-arrow{width:48px;height:48px}
+.ic-city-counter{color:#bbb;font-size:13px;letter-spacing:2px}
 
-/* RESPONSIVE */
-@media(max-width:800px) {
-  .ic-city-slide {flex-basis:50%;}
-  .ic-city-card img {height:190px;}
+@media(max-width:800px){
+.ic-city-slide{flex-basis:50%}
+.ic-city-card img{height:190px}
 }
-@media(max-width:520px) {
-  .ic-city-slide {flex-basis:100%;}
-  .ic-city-card {min-height:320px;}
-  .ic-city-card img {height:220px;}
-  .ic-hero-controls {bottom:65px;right:15px;}
-  .ic-arrow {width:39px;height:39px;}
+@media(max-width:520px){
+.ic-city-slide{flex-basis:100%}
+.ic-city-card{min-height:320px}
+.ic-city-card img{height:220px}
+.ic-hero-controls{bottom:65px;right:15px}
+.ic-arrow{width:39px;height:39px}
 }
-@media(prefers-reduced-motion:reduce) {
-  .ic-hero-slide,.ic-city-track {transition:none;}
+@media(prefers-reduced-motion:reduce){
+.ic-hero-slide,.ic-city-track{transition:none}
 }
 </style>
 </head>
@@ -167,484 +61,397 @@
 <body>
 
 <header class="site-header">
-  <a class="brand" href="#home" aria-label="Inked Circus home">
-    <span class="brand-mark">IC</span>
-    <span><strong>INKED CIRCUS</strong><small>TATTOO EXPOS</small></span>
-  </a>
-  <button class="menu-toggle" aria-label="Open menu">☰</button>
-  <nav class="nav">
-    <a href="#tour">2027 TOUR</a>
-    <a href="#artists">ARTISTS</a>
-    <a href="#vendors">VENDORS</a>
-    <a href="#about">ABOUT</a>
-    <a href="#faq">FAQ</a>
-    <a href="#contact">CONTACT</a>
-    <a class="nav-cta" href="#apply">APPLY</a>
-  </nav>
+<a class="brand" href="#home" aria-label="Inked Circus home">
+<span class="brand-mark">IC</span>
+<span><strong>INKED CIRCUS</strong><small>TATTOO EXPOS</small></span>
+</a>
+<button class="menu-toggle" aria-label="Open menu">☰</button>
+<nav class="nav">
+<a href="#tour">2027 TOUR</a>
+<a href="#artists">ARTISTS</a>
+<a href="#vendors">VENDORS</a>
+<a href="#about">ABOUT</a>
+<a href="#faq">FAQ</a>
+<a href="#contact">CONTACT</a>
+<a class="nav-cta" href="#apply">APPLY</a>
+</nav>
 </header>
 
 <main>
 
 <!-- HOMEPAGE IMAGE SLIDER -->
 <section id="home" class="hero">
+<div class="ic-hero-slider" id="icHeroSlider">
+<div class="ic-hero-slide active"><img src="01-hamilton.jpg" alt="Hamilton tour location"></div>
+<div class="ic-hero-slide"><img src="02-kingston.jpg" alt="Kingston tour location"></div>
+<div class="ic-hero-slide"><img src="03-barrie.jpg" alt="Barrie tour location"></div>
+<div class="ic-hero-slide"><img src="04-niagara-falls.jpg" alt="Niagara Falls tour location"></div>
+<div class="ic-hero-slide"><img src="05-windsor.jpg" alt="Windsor tour location"></div>
+<div class="ic-hero-slide"><img src="06-london.jpg" alt="London tour location"></div>
+<div class="ic-hero-slide"><img src="07-sudbury.jpg" alt="Sudbury tour location"></div>
+<div class="ic-hero-slide"><img src="08-kitchener.jpg" alt="Kitchener tour location"></div>
+<div class="ic-hero-slide"><img src="09-oshawa.jpg" alt="Oshawa tour location"></div>
+</div>
 
-  <div class="ic-hero-slider" id="icHeroSlider">
-    <div class="ic-hero-slide active">
-      <img src="01-hamilton.jpg" alt="Hamilton tour location">
-    </div>
-    <div class="ic-hero-slide">
-      <img src="02-kingston.jpg" alt="Kingston tour location">
-    </div>
-    <div class="ic-hero-slide">
-      <img src="03-barrie.jpg" alt="Barrie tour location">
-    </div>
-    <div class="ic-hero-slide">
-      <img src="04-niagara-falls.jpg" alt="Niagara Falls tour location">
-    </div>
-    <div class="ic-hero-slide">
-      <img src="05-windsor.jpg" alt="Windsor tour location">
-    </div>
-    <div class="ic-hero-slide">
-      <img src="06-london.jpg" alt="London tour location">
-    </div>
-    <div class="ic-hero-slide">
-      <img src="07-sudbury.jpg" alt="Sudbury tour location">
-    </div>
-    <div class="ic-hero-slide">
-      <img src="08-kitchener.jpg" alt="Kitchener tour location">
-    </div>
-    <div class="ic-hero-slide">
-      <img src="09-oshawa.jpg" alt="Oshawa tour location">
-    </div>
-  </div>
-
-  <div class="hero-overlay"></div>
-
-  <div class="hero-content">
-    <p class="eyebrow">ONTARIO • 2027</p>
-    <h1>INKED<br><span>CIRCUS</span></h1>
-    <p class="hero-sub">TATTOO • ART • CULTURE • ENTERTAINMENT</p>
-    <p class="hero-copy">A new generation of tattoo expos bringing artists, collectors, vendors and tattoo culture together across Ontario.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#tour">VIEW 2027 TOUR</a>
-      <a class="btn btn-outline" href="#apply">APPLY TO PARTICIPATE</a>
-    </div>
-  </div>
-
-  <div class="hero-bottom">NINE CITIES • ONE TOUR • 2027</div>
-
-  <div class="ic-hero-controls">
-    <button class="ic-arrow" id="heroPrev" aria-label="Previous image">‹</button>
-    <button class="ic-arrow" id="heroNext" aria-label="Next image">›</button>
-  </div>
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<p class="eyebrow">ONTARIO • 2027</p>
+<h1>INKED<br><span>CIRCUS</span></h1>
+<p class="hero-sub">TATTOO • ART • CULTURE • ENTERTAINMENT</p>
+<p class="hero-copy">A new generation of tattoo expos bringing artists, collectors, vendors and tattoo culture together across Ontario.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#tour">VIEW 2027 TOUR</a>
+<a class="btn btn-outline" href="#apply">APPLY TO PARTICIPATE</a>
+</div>
+</div>
+<div class="hero-bottom">NINE CITIES • ONE TOUR • 2027</div>
+<div class="ic-hero-controls">
+<button class="ic-arrow" id="heroPrev" aria-label="Previous image">‹</button>
+<button class="ic-arrow" id="heroNext" aria-label="Next image">›</button>
+</div>
 </section>
 
-<!-- NINE CITY TOUR SLIDER -->
+<!-- NINE CITY TOUR -->
 <section id="tour" class="section">
+<div class="section-heading">
+<p class="eyebrow">THE 2027 TOUR</p>
+<h2>ONTARIO<br><span>TOUR DATES</span></h2>
+<p>Explore all nine cities on the Inked Circus Tattoo Expos 2027 tour.</p>
+</div>
 
-  <div class="section-heading">
-    <p class="eyebrow">THE 2027 TOUR</p>
-    <h2>ONTARIO<br><span>TOUR DATES</span></h2>
-    <p>Explore all nine cities on the Inked Circus Tattoo Expos 2027 tour.</p>
-  </div>
+<div class="ic-city-slider">
+<div class="ic-city-track" id="icCityTrack">
 
-  <div class="ic-city-slider">
-    <div class="ic-city-track" id="icCityTrack">
+<article class="ic-city-slide"><div class="ic-city-card">
+<img src="01-hamilton.jpg" alt="Hamilton">
+<div class="ic-city-info"><p>MAR 19–21, 2027</p><h3>HAMILTON</h3><span>Hamilton Convention Centre</span><a href="#apply">APPLY →</a></div>
+</div></article>
 
-      <article class="ic-city-slide">
-        <div class="ic-city-card">
-          <img src="01-hamilton.jpg" alt="Hamilton">
-          <div class="ic-city-info">
-            <p>MAR 19–21, 2027</p>
-            <h3>HAMILTON</h3>
-            <span>Hamilton Convention Centre</span>
-            <a href="#apply">APPLY →</a>
-          </div>
-        </div>
-      </article>
+<article class="ic-city-slide"><div class="ic-city-card">
+<img src="02-kingston.jpg" alt="Kingston">
+<div class="ic-city-info"><p>APR 23–25, 2027</p><h3>KINGSTON</h3><span>Cataraqui Arena</span><a href="#apply">APPLY →</a></div>
+</div></article>
 
-      <article class="ic-city-slide">
-        <div class="ic-city-card">
-          <img src="02-kingston.jpg" alt="Kingston">
-          <div class="ic-city-info">
-            <p>APR 23–25, 2027</p>
-            <h3>KINGSTON</h3>
-            <span>Cataraqui Arena</span>
-            <a href="#apply">APPLY →</a>
-          </div>
-        </div>
-      </article>
+<article class="ic-city-slide"><div class="ic-city-card">
+<img src="03-barrie.jpg" alt="Barrie">
+<div class="ic-city-info"><p>MAY 28–30, 2027</p><h3>BARRIE</h3><span>Eastview Arena</span><a href="#apply">APPLY →</a></div>
+</div></article>
 
-      <article class="ic-city-slide">
-        <div class="ic-city-card">
-          <img src="03-barrie.jpg" alt="Barrie">
-          <div class="ic-city-info">
-            <p>MAY 28–30, 2027</p>
-            <h3>BARRIE</h3>
-            <span>Eastview Arena</span>
-            <a href="#apply">APPLY →</a>
-          </div>
-        </div>
-      </article>
+<article class="ic-city-slide"><div class="ic-city-card">
+<img src="04-niagara-falls.jpg" alt="Niagara Falls">
+<div class="ic-city-info"><p>JUN 17–20, 2027</p><h3>NIAGARA FALLS</h3><span>Gale Centre Arena</span><a href="#apply">APPLY →</a></div>
+</div></article>
 
-      <article class="ic-city-slide">
-        <div class="ic-city-card">
-          <img src="04-niagara-falls.jpg" alt="Niagara Falls">
-          <div class="ic-city-info">
-            <p>JUN 17–20, 2027</p>
-            <h3>NIAGARA FALLS</h3>
-            <span>Gale Centre Arena</span>
-            <a href="#apply">APPLY →</a>
-          </div>
-        </div>
-      </article>
+<article class="ic-city-slide"><div class="ic-city-card">
+<img src="05-windsor.jpg" alt="Windsor">
+<div class="ic-city-info"><p>JUL 9–11, 2027</p><h3>WINDSOR</h3><span>Caboto Club</span><a href="#apply">APPLY →</a></div>
+</div></article>
 
-      <article class="ic-city-slide">
-        <div class="ic-city-card">
-          <img src="05-windsor.jpg" alt="Windsor">
-          <div class="ic-city-info">
-            <p>JUL 9–11, 2027</p>
-            <h3>WINDSOR</h3>
-            <span>Caboto Club</span>
-            <a href="#apply">APPLY →</a>
-          </div>
-        </div>
-      </article>
+<article class="ic-city-slide"><div class="ic-city-card">
+<img src="06-london.jpg" alt="London">
+<div class="ic-city-info"><p>AUG 6–8, 2027</p><h3>LONDON</h3><span>J-AAR Expo Centre / Western Fair District</span><a href="#apply">APPLY →</a></div>
+</div></article>
 
-      <article class="ic-city-slide">
-        <div class="ic-city-card">
-          <img src="06-london.jpg" alt="London">
-          <div class="ic-city-info">
-            <p>AUG 6–8, 2027</p>
-            <h3>LONDON</h3>
-            <span>J-AAR Expo Centre / Western Fair District</span>
-            <a href="#apply">APPLY →</a>
-          </div>
-        </div>
-      </article>
+<article class="ic-city-slide"><div class="ic-city-card">
+<img src="07-sudbury.jpg" alt="Sudbury">
+<div class="ic-city-info"><p>AUG 27–29, 2027</p><h3>SUDBURY</h3><span>Steelworkers Union Hall</span><a href="#apply">APPLY →</a></div>
+</div></article>
 
-      <article class="ic-city-slide">
-        <div class="ic-city-card">
-          <img src="07-sudbury.jpg" alt="Sudbury">
-          <div class="ic-city-info">
-            <p>AUG 27–29, 2027</p>
-            <h3>SUDBURY</h3>
-            <span>Steelworkers Union Hall</span>
-            <a href="#apply">APPLY →</a>
-          </div>
-        </div>
-      </article>
+<article class="ic-city-slide"><div class="ic-city-card">
+<img src="08-kitchener.jpg" alt="Kitchener">
+<div class="ic-city-info"><p>OCT 29–31, 2027</p><h3>KITCHENER</h3><span>Bingemans</span><a href="#apply">APPLY →</a></div>
+</div></article>
 
-      <article class="ic-city-slide">
-        <div class="ic-city-card">
-          <img src="08-kitchener.jpg" alt="Kitchener">
-          <div class="ic-city-info">
-            <p>OCT 29–31, 2027</p>
-            <h3>KITCHENER</h3>
-            <span>Bingemans</span>
-            <a href="#apply">APPLY →</a>
-          </div>
-        </div>
-      </article>
+<article class="ic-city-slide"><div class="ic-city-card">
+<img src="09-oshawa.jpg" alt="Oshawa">
+<div class="ic-city-info"><p>NOVEMBER 2027</p><h3>OSHAWA</h3><span>Date and venue to be announced</span><a href="#apply">APPLY →</a></div>
+</div></article>
 
-      <article class="ic-city-slide">
-        <div class="ic-city-card">
-          <img src="09-oshawa.jpg" alt="Oshawa">
-          <div class="ic-city-info">
-            <p>NOVEMBER 2027</p>
-            <h3>OSHAWA</h3>
-            <span>Date and venue to be announced</span>
-            <a href="#apply">APPLY →</a>
-          </div>
-        </div>
-      </article>
+</div>
+</div>
 
-    </div>
-  </div>
-
-  <div class="ic-city-controls">
-    <button class="ic-arrow" id="cityPrev" aria-label="Previous city">‹</button>
-    <span class="ic-city-counter" id="cityCounter">01 / 09</span>
-    <button class="ic-arrow" id="cityNext" aria-label="Next city">›</button>
-  </div>
-
-  <div class="ic-dots" id="cityDots"></div>
-
+<div class="ic-city-controls">
+<button class="ic-arrow" id="cityPrev" aria-label="Previous city">‹</button>
+<span class="ic-city-counter" id="cityCounter">01 / 09</span>
+<button class="ic-arrow" id="cityNext" aria-label="Next city">›</button>
+</div>
+<div class="ic-dots" id="cityDots"></div>
 </section>
 
 <!-- ARTISTS -->
 <section id="artists" class="split-section">
-  <div class="split-image art-panel"><span>01 / ARTISTS</span></div>
-  <div class="split-copy">
-    <p class="eyebrow">TATTOO ARTISTS</p>
-    <h2>BRING YOUR<br><span>ART TO THE TOUR</span></h2>
-    <p>Join artists from across Canada for a professional tattoo convention experience built around creativity, community and live tattooing.</p>
-    <ul>
-      <li>Artist booth opportunities</li>
-      <li>Guest artist participation</li>
-      <li>Live tattooing</li>
-      <li>Contests and awards</li>
-    </ul>
-    <a class="btn btn-primary" href="#apply">ARTIST APPLICATION</a>
-  </div>
+<div class="split-image art-panel"><span>01 / ARTISTS</span></div>
+<div class="split-copy">
+<p class="eyebrow">TATTOO ARTISTS</p>
+<h2>BRING YOUR<br><span>ART TO THE TOUR</span></h2>
+<p>Join artists from across Canada for a professional tattoo convention experience built around creativity, community and live tattooing.</p>
+<ul>
+<li>Artist booth opportunities</li>
+<li>Guest artist participation</li>
+<li>Live tattooing</li>
+<li>Contests and awards</li>
+</ul>
+<a class="btn btn-primary" href="artist-registration.html">ARTIST APPLICATION</a>
+</div>
 </section>
 
 <!-- VENDORS -->
 <section id="vendors" class="split-section reverse">
-  <div class="split-copy">
-    <p class="eyebrow">EXHIBITORS & VENDORS</p>
-    <h2>PUT YOUR<br><span>BRAND IN FRONT</span></h2>
-    <p>Showcase tattoo supplies, clothing, artwork, lifestyle products, services and more to an engaged tattoo and alternative-culture audience.</p>
-    <ul>
-      <li>Vendor spaces</li>
-      <li>Tattoo supply brands</li>
-      <li>Retail and lifestyle brands</li>
-      <li>Food, merchandise and services</li>
-    </ul>
-    <a class="btn btn-primary" href="#apply">VENDOR APPLICATION</a>
-  </div>
-  <div class="split-image vendor-panel"><span>02 / VENDORS</span></div>
+<div class="split-copy">
+<p class="eyebrow">EXHIBITORS & VENDORS</p>
+<h2>PUT YOUR<br><span>BRAND IN FRONT</span></h2>
+<p>Showcase tattoo supplies, clothing, artwork, lifestyle products, services and more to an engaged tattoo and alternative-culture audience.</p>
+<ul>
+<li>Vendor spaces</li>
+<li>Tattoo supply brands</li>
+<li>Retail and lifestyle brands</li>
+<li>Food, merchandise and services</li>
+</ul>
+<a class="btn btn-primary" href="vendor-registration.html">VENDOR APPLICATION</a>
+</div>
+<div class="split-image vendor-panel"><span>02 / VENDORS</span></div>
 </section>
 
 <!-- APPLICATIONS -->
 <section id="apply" class="apply-section">
-  <div class="section-heading center">
-    <p class="eyebrow">GET INVOLVED</p>
-    <h2>JOIN THE<br><span>2027 TOUR</span></h2>
-    <p>Applications will open through our online forms. The buttons below are ready for your Google Form links.</p>
-  </div>
+<div class="section-heading center">
+<p class="eyebrow">GET INVOLVED</p>
+<h2>JOIN THE<br><span>2027 TOUR</span></h2>
+<p>Choose your application below to register directly with Inked Circus Tattoo Expos.</p>
+</div>
 
-  <div class="apply-grid">
-    <a class="apply-card" href="#" onclick="applicationNotice(event,'Artist')">
-      <span>01</span>
-      <h3>ARTIST</h3>
-      <p>Apply for tattoo artist participation.</p>
-      <b>APPLICATION →</b>
-    </a>
+<div class="apply-grid">
 
-    <a class="apply-card" href="#" onclick="applicationNotice(event,'Vendor')">
-      <span>02</span>
-      <h3>VENDOR</h3>
-      <p>Apply for an exhibitor or vendor space.</p>
-      <b>APPLICATION →</b>
-    </a>
+<a class="apply-card" href="artist-registration.html">
+<span>01</span>
+<h3>ARTIST</h3>
+<p>Apply for tattoo artist participation.</p>
+<b>ARTIST APPLICATION →</b>
+</a>
 
-    <a class="apply-card" href="#" onclick="applicationNotice(event,'Sponsor')">
-      <span>03</span>
-      <h3>SPONSOR</h3>
-      <p>Partner with the 2027 tour.</p>
-      <b>CONTACT →</b>
-    </a>
-  </div>
+<a class="apply-card" href="vendor-registration.html">
+<span>02</span>
+<h3>VENDOR</h3>
+<p>Apply for an exhibitor or vendor space.</p>
+<b>VENDOR APPLICATION →</b>
+</a>
+
+<a class="apply-card" href="sponsor-registration.html">
+<span>03</span>
+<h3>SPONSOR</h3>
+<p>Partner with the 2027 tour.</p>
+<b>SPONSOR APPLICATION →</b>
+</a>
+
+</div>
 </section>
 
 <!-- ABOUT -->
 <section id="about" class="about section">
-  <div>
-    <p class="eyebrow">ABOUT THE EXPO</p>
-    <h2>TATTOO CULTURE<br><span>IN MOTION.</span></h2>
-  </div>
-  <div class="about-copy">
-    <p>Inked Circus Tattoo Expos brings together tattoo artists, piercing professionals, vendors, collectors and alternative culture communities for live events across Ontario.</p>
-    <p>Our 2027 tour is designed to give artists and businesses a strong platform while creating an exciting experience for the public.</p>
-  </div>
+<div>
+<p class="eyebrow">ABOUT THE EXPO</p>
+<h2>TATTOO CULTURE<br><span>IN MOTION.</span></h2>
+</div>
+<div class="about-copy">
+<p>Inked Circus Tattoo Expos brings together tattoo artists, piercing professionals, vendors, collectors and alternative culture communities for live events across Ontario.</p>
+<p>Our 2027 tour is designed to give artists and businesses a strong platform while creating an exciting experience for the public.</p>
+</div>
 </section>
 
 <section class="cta-strip">
-  <p>ART • INK • COMMUNITY</p>
-  <h2>SEE YOU ON THE ROAD.</h2>
-  <a class="btn btn-outline" href="#tour">VIEW THE TOUR</a>
+<p>ART • INK • COMMUNITY</p>
+<h2>SEE YOU ON THE ROAD.</h2>
+<a class="btn btn-outline" href="#tour">VIEW THE TOUR</a>
 </section>
 
 <!-- FAQ -->
 <section id="faq" class="section faq">
-  <div class="section-heading">
-    <p class="eyebrow">QUESTIONS</p>
-    <h2>FAQ</h2>
-  </div>
+<div class="section-heading">
+<p class="eyebrow">QUESTIONS</p>
+<h2>FAQ</h2>
+</div>
 
-  <details>
-    <summary>How do I apply as an artist?</summary>
-    <p>Choose Artist Application above. The Google Form link will be connected here when your form is ready.</p>
-  </details>
+<details>
+<summary>How do I apply as an artist?</summary>
+<p>Use the Artist Application button to open the online Artist Registration form.</p>
+</details>
 
-  <details>
-    <summary>Can vendors apply?</summary>
-    <p>Yes. Use the Vendor Application button. Vendor applications can be connected to a separate Google Form.</p>
-  </details>
+<details>
+<summary>Can vendors apply?</summary>
+<p>Yes. Use the Vendor Application button to open the online Vendor Registration form.</p>
+</details>
 
-  <details>
-    <summary>Are all tour dates confirmed?</summary>
-    <p>The website displays the current tour information. Any date or venue changes should be updated here before publication.</p>
-  </details>
+<details>
+<summary>How can I apply for sponsorship?</summary>
+<p>Use the Sponsor Application button to submit your sponsorship enquiry.</p>
+</details>
 
-  <details>
-    <summary>How can I contact the expo?</summary>
-    <p>Email us at <a href="mailto:inkedcircusexpos@gmail.com">inkedcircusexpos@gmail.com</a>.</p>
-  </details>
+<details>
+<summary>Are all tour dates confirmed?</summary>
+<p>The website displays the current tour information. Any date or venue changes should be updated here before publication.</p>
+</details>
+
+<details>
+<summary>How can I contact the expo?</summary>
+<p>Email us at <a href="mailto:inkedcircusexpos@gmail.com">inkedcircusexpos@gmail.com</a>.</p>
+</details>
 </section>
 
 <!-- CONTACT -->
 <section id="contact" class="contact section">
-  <p class="eyebrow">CONTACT</p>
-  <h2>LET'S TALK<br><span>INK.</span></h2>
-  <a class="email" href="mailto:inkedcircusexpos@gmail.com">inkedcircusexpos@gmail.com</a>
-  <p>Ontario, Canada • 2027 Tour</p>
+<p class="eyebrow">CONTACT</p>
+<h2>LET'S TALK<br><span>INK.</span></h2>
+<a class="email" href="mailto:inkedcircusexpos@gmail.com">inkedcircusexpos@gmail.com</a>
+<p>Ontario, Canada • 2027 Tour</p>
 </section>
 
 </main>
 
 <footer>
-  <div class="brand">
-    <span class="brand-mark">IC</span>
-    <span><strong>INKED CIRCUS</strong><small>TATTOO EXPOS</small></span>
-  </div>
-  <p>© 2027 Inked Circus Tattoo Expos. All rights reserved.</p>
-  <a href="#home">BACK TO TOP ↑</a>
+<div class="brand">
+<span class="brand-mark">IC</span>
+<span><strong>INKED CIRCUS</strong><small>TATTOO EXPOS</small></span>
+</div>
+<p>© 2027 Inked Circus Tattoo Expos. All rights reserved.</p>
+<a href="#home">BACK TO TOP ↑</a>
 </footer>
 
 <!-- SLIDER JAVASCRIPT -->
 <script>
-(function() {
-  // HOMEPAGE AUTOMATIC IMAGE SLIDER
-  const heroSlides = Array.from(
-    document.querySelectorAll('.ic-hero-slide')
-  );
+(function(){
 
-  let heroIndex = 0;
-  let heroTimer;
+const heroSlides=Array.from(document.querySelectorAll('.ic-hero-slide'));
+let heroIndex=0;
+let heroTimer;
 
-  function showHero(index) {
-    heroSlides.forEach((slide, i) => {
-      slide.classList.toggle('active', i === index);
-    });
-    heroIndex = index;
-  }
+function showHero(index){
+heroSlides.forEach((slide,i)=>{
+slide.classList.toggle('active',i===index);
+});
+heroIndex=index;
+}
 
-  function nextHero() {
-    showHero((heroIndex + 1) % heroSlides.length);
-  }
+function nextHero(){
+showHero((heroIndex+1)%heroSlides.length);
+}
 
-  function previousHero() {
-    showHero((heroIndex - 1 + heroSlides.length) % heroSlides.length);
-  }
+function previousHero(){
+showHero((heroIndex-1+heroSlides.length)%heroSlides.length);
+}
 
-  function startHeroTimer() {
-    clearInterval(heroTimer);
-    heroTimer = setInterval(nextHero, 5000);
-  }
+function startHeroTimer(){
+clearInterval(heroTimer);
+heroTimer=setInterval(nextHero,5000);
+}
 
-  document.getElementById('heroNext').addEventListener('click', function() {
-    nextHero();
-    startHeroTimer();
-  });
+document.getElementById('heroNext').addEventListener('click',function(){
+nextHero();
+startHeroTimer();
+});
 
-  document.getElementById('heroPrev').addEventListener('click', function() {
-    previousHero();
-    startHeroTimer();
-  });
+document.getElementById('heroPrev').addEventListener('click',function(){
+previousHero();
+startHeroTimer();
+});
 
-  startHeroTimer();
+startHeroTimer();
 
-  // NINE-CITY TOUR SLIDER
-  const track = document.getElementById('icCityTrack');
-  const slides = Array.from(
-    document.querySelectorAll('.ic-city-slide')
-  );
-  const counter = document.getElementById('cityCounter');
-  const dotsContainer = document.getElementById('cityDots');
+/* NINE-CITY TOUR SLIDER */
+const track=document.getElementById('icCityTrack');
+const slides=Array.from(document.querySelectorAll('.ic-city-slide'));
+const counter=document.getElementById('cityCounter');
+const dotsContainer=document.getElementById('cityDots');
 
-  let cityIndex = 0;
+let cityIndex=0;
 
-  function visibleCities() {
-    if (window.innerWidth <= 520) return 1;
-    if (window.innerWidth <= 800) return 2;
-    return 3;
-  }
+function visibleCities(){
+if(window.innerWidth<=520)return 1;
+if(window.innerWidth<=800)return 2;
+return 3;
+}
 
-  function maxCityIndex() {
-    return Math.max(0, slides.length - visibleCities());
-  }
+function maxCityIndex(){
+return Math.max(0,slides.length-visibleCities());
+}
 
-  function updateCitySlider() {
-    const visible = visibleCities();
-    const maxIndex = maxCityIndex();
+function updateCitySlider(){
+const visible=visibleCities();
+const maxIndex=maxCityIndex();
 
-    cityIndex = Math.max(0, Math.min(cityIndex, maxIndex));
+cityIndex=Math.max(0,Math.min(cityIndex,maxIndex));
 
-    track.style.transform =
-      'translateX(-' + (cityIndex * (100 / visible)) + '%)';
+track.style.transform='translateX(-'+(cityIndex*(100/visible))+'%)';
 
-    counter.textContent =
-      String(cityIndex + 1).padStart(2, '0') +
-      ' / ' +
-      String(slides.length).padStart(2, '0');
+counter.textContent=
+String(cityIndex+1).padStart(2,'0')+
+' / '+
+String(slides.length).padStart(2,'0');
 
-    Array.from(dotsContainer.children).forEach((dot, i) => {
-      dot.classList.toggle('active', i === cityIndex);
-    });
-  }
+Array.from(dotsContainer.children).forEach((dot,i)=>{
+dot.classList.toggle('active',i===cityIndex);
+});
+}
 
-  function createDots() {
-    dotsContainer.innerHTML = '';
+function createDots(){
+dotsContainer.innerHTML='';
 
-    for (let i = 0; i <= maxCityIndex(); i++) {
-      const dot = document.createElement('button');
-      dot.className = 'ic-dot';
-      dot.type = 'button';
-      dot.setAttribute('aria-label', 'Show city ' + (i + 1));
+for(let i=0;i<=maxCityIndex();i++){
+const dot=document.createElement('button');
+dot.className='ic-dot';
+dot.type='button';
+dot.setAttribute('aria-label','Show city '+(i+1));
 
-      dot.addEventListener('click', function() {
-        cityIndex = i;
-        updateCitySlider();
-      });
+dot.addEventListener('click',function(){
+cityIndex=i;
+updateCitySlider();
+});
 
-      dotsContainer.appendChild(dot);
-    }
-  }
+dotsContainer.appendChild(dot);
+}
+}
 
-  document.getElementById('cityNext').addEventListener('click', function() {
-    cityIndex = cityIndex >= maxCityIndex() ? 0 : cityIndex + 1;
-    updateCitySlider();
-  });
+document.getElementById('cityNext').addEventListener('click',function(){
+cityIndex=cityIndex>=maxCityIndex()?0:cityIndex+1;
+updateCitySlider();
+});
 
-  document.getElementById('cityPrev').addEventListener('click', function() {
-    cityIndex = cityIndex <= 0 ? maxCityIndex() : cityIndex - 1;
-    updateCitySlider();
-  });
+document.getElementById('cityPrev').addEventListener('click',function(){
+cityIndex=cityIndex<=0?maxCityIndex():cityIndex-1;
+updateCitySlider();
+});
 
-  let resizeTimer;
+let resizeTimer;
 
-  window.addEventListener('resize', function() {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function() {
-      createDots();
-      updateCitySlider();
-    }, 150);
-  });
+window.addEventListener('resize',function(){
+clearTimeout(resizeTimer);
+resizeTimer=setTimeout(function(){
+createDots();
+updateCitySlider();
+},150);
+});
 
-  createDots();
-  updateCitySlider();
+createDots();
+updateCitySlider();
 
-  // SWIPE SUPPORT FOR MOBILE
-  let touchStartX = 0;
+/* MOBILE SWIPE SUPPORT */
+let touchStartX=0;
 
-  track.addEventListener('touchstart', function(e) {
-    touchStartX = e.changedTouches[0].screenX;
-  }, {passive:true});
+track.addEventListener('touchstart',function(e){
+touchStartX=e.changedTouches[0].screenX;
+},{passive:true});
 
-  track.addEventListener('touchend', function(e) {
-    const touchEndX = e.changedTouches[0].screenX;
-    const difference = touchStartX - touchEndX;
+track.addEventListener('touchend',function(e){
+const touchEndX=e.changedTouches[0].screenX;
+const difference=touchStartX-touchEndX;
 
-    if (Math.abs(difference) > 50) {
-      cityIndex = difference > 0
-        ? (cityIndex >= maxCityIndex() ? 0 : cityIndex + 1)
-        : (cityIndex <= 0 ? maxCityIndex() : cityIndex - 1);
+if(Math.abs(difference)>50){
+cityIndex=difference>0
+?(cityIndex>=maxCityIndex()?0:cityIndex+1)
+:(cityIndex<=0?maxCityIndex():cityIndex-1);
 
-      updateCitySlider();
-    }
-  }, {passive:true});
+updateCitySlider();
+}
+},{passive:true});
 
 })();
 </script>
