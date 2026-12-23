@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INKED CIRCUS 2027 | Artist Registration</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101010;
+  color: #fff;
+}
+
+header {
+  text-align: center;
+  padding: 38px 15px;
+  background: #191919;
+  border-bottom: 3px solid #d5a33b;
+}
+
+header h1 {
+  color: #d5a33b;
+  font-size: 30px;
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+header p { color: #ccc; }
+
+.container {
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 25px;
+  background: #1b1b1b;
+  border: 1px solid #383838;
+  border-radius: 12px;
+}
+
+h2 {
+  color: #d5a33b;
+  border-bottom: 1px solid #444;
+  padding-bottom: 10px;
+  margin-top: 30px;
+}
+
+label {
+  display: block;
+  margin: 16px 0 7px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border-radius: 6px;
+  border: 1px solid #555;
+  background: #292929;
+  color: white;
+  font-size: 15px;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.show {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px;
+  margin: 9px 0;
+  background: #292929;
+  border-radius: 6px;
+  font-weight: normal;
+}
+
+.show input {
+  width: auto;
+  margin-top: 3px;
+}
+
+.show label {
+  margin: 0;
+  font-weight: normal;
+  line-height: 1.5;
+}
+
+.note {
+  color: #bbb;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 25px;
+  background: #d5a33b;
+  color: #111;
+  border: none;
+  border-radius: 6px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+#message {
+  margin-top: 18px;
+  padding: 12px;
+  border-radius: 6px;
+  line-height: 1.5;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #999;
+  font-size: 13px;
+}
+
+.required { color: #e6b94e; }
+
+@media(max-width:600px) {
+  .container { margin: 15px; padding: 18px; }
+  header h1 { font-size: 23px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>INKED CIRCUS</h1>
+  <p>2027 TOUR — ARTIST REGISTRATION</p>
+</header>
+
+<main class="container">
+
+  <h2>Artist Application</h2>
+  <p class="note">
+    Welcome to the INKED CIRCUS 2027 Tour.
+    Complete this application to register your tattoo shop
+    or artist team for the shows you wish to attend.
+  </p>
+
+  <form id="artistForm">
+
+    <h2>1. Contact Information</h2>
+
+    <label>Shop / Business Name <span class="required">*</span></label>
+    <input name="shopName" required>
+
+    <label>First Name <span class="required">*</span></label>
+    <input name="firstName" required>
+
+    <label>Last Name <span class="required">*</span></label>
+    <input name="lastName" required>
+
+    <label>Phone Number <span class="required">*</span></label>
+    <input name="phone" type="tel" required>
+
+    <label>Email Address <span class="required">*</span></label>
+    <input name="email" type="email" required>
+
+    <label>Website</label>
+    <input name="website" type="url" placeholder="https://">
+
+    <label>Instagram Username</label>
+    <input name="instagram" placeholder="@username">
+
+    <label>Business Address</label>
+    <input name="address">
+
+    <label>How many people will attend from your shop?</label>
+    <input name="peopleCount" type="number" min="1" value="1">
+
+    <label>Tell us about your shop and tattoo work</label>
+    <textarea name="description"></textarea>
+
+    <h2>2. Select Your Shows</h2>
+    <p class="note">
+      Select every city you would like to attend.
+      You may select multiple shows.
+    </p>
+
+    <div class="show">
+      <input type="checkbox" name="shows" value="Hamilton | March 19–21, 2027">
+      <label>Hamilton — March 19–21, 2027</label>
+    </div>
+
+    <div class="show">
+      <input type="checkbox" name="shows" value="Kingston | April 23–25, 2027">
+      <label>Kingston — April 23–25, 2027</label>
+    </div>
+
+    <div class="show">
+      <input type="checkbox" name="shows" value="Barrie | May 28–30, 2027">
+      <label>Barrie — May 28–30, 2027</label>
+    </div>
+
+    <div class="show">
+      <input type="checkbox" name="shows" value="Niagara Falls | June 17–20, 2027">
+      <label>Niagara Falls — June 17–20, 2027</label>
+    </div>
+
+    <div class="show">
+      <input type="checkbox" name="shows" value="Windsor | July 9–11, 2027">
+      <label>Windsor — July 9–11, 2027</label>
+    </div>
+
+    <div class="show">
+      <input type="checkbox" name="shows" value="London | August 6–8, 2027">
+      <label>London — August 6–8, 2027</label>
+    </div>
+
+    <div class="show">
+      <input type="checkbox" name="shows" value="Sudbury | August 27–29, 2027">
+      <label>Sudbury — August 27–29, 2027</label>
+    </div>
+
+    <div class="show">
+      <input type="checkbox" name="shows" value="Kitchener | October 29–31, 2027">
+      <label>Kitchener — October 29–31, 2027</label>
+    </div>
+
+    <div class="show">
+      <input type="checkbox" name="shows" value="Oshawa | November 19–21, 2027 (Hold date)">
+      <label>Oshawa — November 19–21, 2027
+        <br><span class="note">Hold date — exact dates to be confirmed.</span>
+      </label>
+    </div>
+
+    <h2>3. Booth Preferences</h2>
+
+    <label>Preferred Booth Size <span class="required">*</span></label>
+    <select name="boothSize" required>
+      <option value="">Choose booth size</option>
+      <option value="8 x 8">8 ft × 8 ft</option>
+      <option value="8 x 10">8 ft × 10 ft</option>
+      <option value="Other / To be discussed">Other / To be discussed</option>
+    </select>
+
+    <p class="note">
+      Final booth availability, pricing and discounts will be
+      confirmed by the INKED CIRCUS team.
+    </p>
+
+    <label>Special Booth Requests</label>
+    <textarea name="boothRequests"
+      placeholder="Tell us about any special requirements."></textarea>
+
+    <h2>4. Artist Promotion Details</h2>
+
+    <label>Artist / Display Name</label>
+    <input name="displayName">
+
+    <label>Instagram for Promotion</label>
+    <input name="promotionInstagram">
+
+    <label>Additional Information</label>
+    <textarea name="additionalInfo"></textarea>
+
+    <h2>5. Final Confirmation</h2>
+
+    <div class="show">
+      <input type="checkbox" name="agreement" required>
+      <label>
+        I confirm that the information provided in this application
+        is accurate. I understand that submitting this application
+        does not automatically confirm my booth booking.
+      </label>
+    </div>
+
+    <button type="submit" id="submitButton">
+      SUBMIT ARTIST APPLICATION
+    </button>
+
+    <div id="message" role="status" aria-live="polite"></div>
+
+  </form>
+</main>
+
+<footer>
+  INKED CIRCUS 2027 TOUR<br>
+  Artist Registration
+</footer>
+
+<script type="module">
+
+import { initializeApp } from
+  "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp
+} from
+  "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+// Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyCo-un_kxHZOVuFIQveJh97Xwh5feoLpyk",
+  authDomain: "inked-circus-registration2027.firebaseapp.com",
+  projectId: "inked-circus-registration2027",
+  storageBucket: "inked-circus-registration2027.firebasestorage.app",
+  messagingSenderId: "249484857625",
+  appId: "1:249484857625:web:35a9d2406858627a58b588"
+};
+
+// Connect to Firebase
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// Handle application submission
+const form = document.getElementById("artistForm");
+const message = document.getElementById("message");
+const button = document.getElementById("submitButton");
+
+form.addEventListener("submit", async (event) => {
+
+  event.preventDefault();
+
+  const data = new FormData(form);
+
+  const selectedShows = data.getAll("shows");
+
+  if (selectedShows.length === 0) {
+    message.textContent = "Please select at least one show.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "SUBMITTING...";
+
+  const application = {
+    shopName: data.get("shopName").trim(),
+    firstName: data.get("firstName").trim(),
+    lastName: data.get("lastName").trim(),
+    phone: data.get("phone").trim(),
+    email: data.get("email").trim(),
+    website: data.get("website").trim(),
+    instagram: data.get("instagram").trim(),
+    address: data.get("address").trim(),
+    peopleCount: Number(data.get("peopleCount") || 1),
+    description: data.get("description").trim(),
+    selectedShows: selectedShows,
+    boothSize: data.get("boothSize"),
+    boothRequests: data.get("boothRequests").trim(),
+    displayName: data.get("displayName").trim(),
+    promotionInstagram: data.get("promotionInstagram").trim(),
+    additionalInfo: data.get("additionalInfo").trim(),
+    applicationStatus: "New",
+    paymentStatus: "Not paid",
+    submittedAt: serverTimestamp()
+  };
+
+  try {
+
+    await addDoc(
+      collection(db, "artist_registrations"),
+      application
+    );
+
+    message.textContent =
+      "Your application has been submitted successfully! Thank you for applying to INKED CIRCUS 2027.";
+
+    message.style.background = "#174b2a";
+    form.reset();
+
+  } catch (error) {
+
+    console.error("Submission error:", error);
+
+    message.textContent =
+      "We could not submit your application. Please try again later.";
+
+    message.style.background = "#662222";
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "SUBMIT ARTIST APPLICATION";
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
