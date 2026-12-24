@@ -1,0 +1,615 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INKED CIRCUS | Admin Dashboard</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #101010;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #191919;
+  padding: 22px 16px;
+  text-align: center;
+  border-bottom: 3px solid #d5a33b;
+}
+
+header h1 {
+  color: #d5a33b;
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+header p { color: #bbb; }
+
+.container {
+  max-width: 1150px;
+  margin: 25px auto;
+  padding: 18px;
+}
+
+.panel {
+  background: #1b1b1b;
+  border: 1px solid #383838;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+h2, h3 { color: #d5a33b; }
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  background: #292929;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+button {
+  padding: 12px 18px;
+  background: #d5a33b;
+  color: #111;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 5px 3px;
+}
+
+button:disabled { opacity: .6; }
+
+.secondary {
+  background: #444;
+  color: white;
+}
+
+#dashboard { display: none; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.stat {
+  background: #292929;
+  padding: 18px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  color: #d5a33b;
+  font-size: 28px;
+  margin-top: 8px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.tabs button { flex: 1; min-width: 110px; }
+
+.application {
+  background: #242424;
+  border: 1px solid #444;
+  border-left: 4px solid #d5a33b;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+
+.application h3 { margin-top: 0; }
+
+.field {
+  padding: 7px 0;
+  border-bottom: 1px solid #393939;
+  line-height: 1.5;
+}
+
+.field b { color: #d5a33b; }
+
+.application-controls {
+  margin-top: 15px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.message {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 6px;
+  line-height: 1.5;
+}
+
+.error { background: #662222; }
+.success { background: #174b2a; }
+
+.muted { color: #aaa; }
+
+@media(max-width:600px) {
+  .container { padding: 12px; }
+  .panel { padding: 15px; }
+  .stats { grid-template-columns: 1fr; }
+  .application-controls { grid-template-columns: 1fr; }
+  header h1 { font-size: 23px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>INKED CIRCUS</h1>
+  <p>2027 TOUR — ADMIN DASHBOARD</p>
+</header>
+
+<main class="container">
+
+  <section class="panel" id="loginPanel">
+    <h2>Administrator Login</h2>
+    <p class="muted">Sign in with your authorised administrator email and password.</p>
+
+    <form id="loginForm">
+      <label for="email">Administrator Email</label>
+      <input id="email" type="email" required autocomplete="username">
+
+      <label for="password">Password</label>
+      <input id="password" type="password" required autocomplete="current-password">
+
+      <button type="submit" id="loginButton">SIGN IN</button>
+    </form>
+
+    <div id="loginMessage" aria-live="polite"></div>
+  </section>
+
+  <section id="dashboard">
+
+    <div class="panel">
+      <h2>Welcome, Administrator</h2>
+      <p class="muted">Manage all INKED CIRCUS 2027 applications here.</p>
+      <button id="refreshButton">REFRESH APPLICATIONS</button>
+      <button id="logoutButton" class="secondary">SIGN OUT</button>
+      <div id="dashboardMessage" aria-live="polite"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Application Overview</h2>
+      <div class="stats">
+        <div class="stat">
+          Artists
+          <strong id="artistCount">0</strong>
+        </div>
+        <div class="stat">
+          Vendors
+          <strong id="vendorCount">0</strong>
+        </div>
+        <div class="stat">
+          Sponsors
+          <strong id="sponsorCount">0</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Application Records</h2>
+
+      <input
+        id="searchBox"
+        type="search"
+        placeholder="Search names, businesses or email addresses..."
+      >
+
+      <div class="tabs">
+        <button data-tab="artists">ARTISTS</button>
+        <button data-tab="vendors">VENDORS</button>
+        <button data-tab="sponsors">SPONSORS</button>
+      </div>
+
+      <div id="applicationList">
+        <p class="muted">Loading applications...</p>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<script type="module">
+
+import { initializeApp } from
+  "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from
+  "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  updateDoc,
+  doc
+} from
+  "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCo-un_kxHZOVuFIQveJh97Xwh5feoLpyk",
+  authDomain: "inked-circus-registration2027.firebaseapp.com",
+  projectId: "inked-circus-registration2027",
+  storageBucket: "inked-circus-registration2027.firebasestorage.app",
+  messagingSenderId: "249484857625",
+  appId: "1:249484857625:web:35a9d2406858627a58b588"
+};
+
+const ADMIN_UID = "TbAO0vRbTwOUjlz70yEJIIaUhR63";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const loginPanel = document.getElementById("loginPanel");
+const dashboard = document.getElementById("dashboard");
+const loginForm = document.getElementById("loginForm");
+const loginMessage = document.getElementById("loginMessage");
+const dashboardMessage = document.getElementById("dashboardMessage");
+const applicationList = document.getElementById("applicationList");
+const searchBox = document.getElementById("searchBox");
+
+let allApplications = [];
+let activeTab = "artists";
+
+function showMessage(element, message, type) {
+  element.textContent = message;
+  element.className = "message " + type;
+}
+
+function clearMessage(element) {
+  element.textContent = "";
+  element.className = "";
+}
+
+loginForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  button.textContent = "SIGNING IN...";
+  clearMessage(loginMessage);
+
+  try {
+    await signInWithEmailAndPassword(
+      auth,
+      document.getElementById("email").value.trim(),
+      document.getElementById("password").value
+    );
+  } catch (error) {
+    showMessage(
+      loginMessage,
+      "Login failed. Please check your email and password.",
+      "error"
+    );
+  } finally {
+    button.disabled = false;
+    button.textContent = "SIGN IN";
+  }
+});
+
+onAuthStateChanged(auth, async (user) => {
+
+  if (!user) {
+    loginPanel.style.display = "block";
+    dashboard.style.display = "none";
+    return;
+  }
+
+  if (user.uid !== ADMIN_UID) {
+    await signOut(auth);
+    showMessage(
+      loginMessage,
+      "Access denied. This account is not an authorised administrator.",
+      "error"
+    );
+    return;
+  }
+
+  loginPanel.style.display = "none";
+  dashboard.style.display = "block";
+
+  await loadApplications();
+});
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+  await signOut(auth);
+});
+
+document.getElementById("refreshButton").addEventListener("click", () => {
+  loadApplications();
+});
+
+async function loadApplications() {
+
+  applicationList.textContent = "Loading applications...";
+  showMessage(dashboardMessage, "Loading records...", "success");
+
+  try {
+    const collections = [
+      { name: "artist_registrations", type: "artists" },
+      { name: "vendor_registrations", type: "vendors" },
+      { name: "sponsor_applications", type: "sponsors" }
+    ];
+
+    const results = [];
+
+    for (const item of collections) {
+      const snapshot = await getDocs(collection(db, item.name));
+
+      snapshot.forEach((record) => {
+        results.push({
+          id: record.id,
+          collectionName: item.name,
+          type: item.type,
+          data: record.data()
+        });
+      });
+    }
+
+    results.sort((a, b) => {
+      const dateA = a.data.submittedAt?.toMillis?.() || 0;
+      const dateB = b.data.submittedAt?.toMillis?.() || 0;
+      return dateB - dateA;
+    });
+
+    allApplications = results;
+
+    document.getElementById("artistCount").textContent =
+      results.filter(x => x.type === "artists").length;
+
+    document.getElementById("vendorCount").textContent =
+      results.filter(x => x.type === "vendors").length;
+
+    document.getElementById("sponsorCount").textContent =
+      results.filter(x => x.type === "sponsors").length;
+
+    renderApplications();
+
+    showMessage(
+      dashboardMessage,
+      "Applications loaded successfully.",
+      "success"
+    );
+
+  } catch (error) {
+    console.error(error);
+
+    showMessage(
+      dashboardMessage,
+      "Could not load applications. Check your Firebase Rules and administrator login.",
+      "error"
+    );
+
+    applicationList.textContent = "No records could be loaded.";
+  }
+}
+
+function formatValue(value) {
+  if (value === null || value === undefined || value === "") {
+    return "Not provided";
+  }
+
+  if (value?.toDate) {
+    return value.toDate().toLocaleString();
+  }
+
+  if (Array.isArray(value)) {
+    return value.join(", ");
+  }
+
+  if (typeof value === "object") {
+    return JSON.stringify(value);
+  }
+
+  return String(value);
+}
+
+function renderApplications() {
+
+  const search = searchBox.value.toLowerCase();
+
+  const filtered = allApplications.filter((item) => {
+    const matchesTab = item.type === activeTab;
+    const searchable = JSON.stringify(item.data).toLowerCase();
+    return matchesTab && searchable.includes(search);
+  });
+
+  applicationList.replaceChildren();
+
+  if (filtered.length === 0) {
+    applicationList.textContent = "No applications found in this section.";
+    return;
+  }
+
+  filtered.forEach((item) => {
+
+    const card = document.createElement("article");
+    card.className = "application";
+
+    const heading = document.createElement("h3");
+
+    heading.textContent =
+      item.data.shopName ||
+      item.data.businessName ||
+      item.data.companyName ||
+      "Application";
+
+    card.appendChild(heading);
+
+    const submitted = document.createElement("p");
+    submitted.className = "muted";
+    submitted.textContent =
+      "Submitted: " + formatValue(item.data.submittedAt);
+
+    card.appendChild(submitted);
+
+    Object.entries(item.data).forEach(([key, value]) => {
+
+      const field = document.createElement("div");
+      field.className = "field";
+
+      const label = document.createElement("b");
+      label.textContent =
+        key.replace(/([A-Z])/g, " $1") + ": ";
+
+      const content = document.createElement("span");
+      content.textContent = formatValue(value);
+
+      field.append(label, content);
+      card.appendChild(field);
+    });
+
+    const controls = document.createElement("div");
+    controls.className = "application-controls";
+
+    const statusSelect = document.createElement("select");
+
+    [
+      "New",
+      "Under Review",
+      "Approved",
+      "Rejected",
+      "Waitlisted"
+    ].forEach(status => {
+      const option = document.createElement("option");
+      option.value = status;
+      option.textContent = status;
+      statusSelect.appendChild(option);
+    });
+
+    statusSelect.value =
+      item.data.applicationStatus || "New";
+
+    const updateStatusButton = document.createElement("button");
+    updateStatusButton.textContent = "UPDATE APPLICATION STATUS";
+
+    updateStatusButton.addEventListener("click", async () => {
+      await saveField(
+        item,
+        "applicationStatus",
+        statusSelect.value,
+        updateStatusButton
+      );
+    });
+
+    controls.append(statusSelect, updateStatusButton);
+
+    if (item.type === "artists") {
+
+      const paymentSelect = document.createElement("select");
+
+      [
+        "Not paid",
+        "Deposit paid",
+        "Paid"
+      ].forEach(status => {
+        const option = document.createElement("option");
+        option.value = status;
+        option.textContent = status;
+        paymentSelect.appendChild(option);
+      });
+
+      paymentSelect.value =
+        item.data.paymentStatus || "Not paid";
+
+      const paymentButton = document.createElement("button");
+      paymentButton.textContent = "UPDATE PAYMENT STATUS";
+
+      paymentButton.addEventListener("click", async () => {
+        await saveField(
+          item,
+          "paymentStatus",
+          paymentSelect.value,
+          paymentButton
+        );
+      });
+
+      controls.append(paymentSelect, paymentButton);
+    }
+
+    card.appendChild(controls);
+    applicationList.appendChild(card);
+  });
+}
+
+async function saveField(item, fieldName, newValue, button) {
+
+  button.disabled = true;
+  button.textContent = "SAVING...";
+
+  try {
+    await updateDoc(
+      doc(db, item.collectionName, item.id),
+      { [fieldName]: newValue }
+    );
+
+    item.data[fieldName] = newValue;
+
+    showMessage(
+      dashboardMessage,
+      "Application updated successfully.",
+      "success"
+    );
+
+    renderApplications();
+
+  } catch (error) {
+    console.error(error);
+
+    showMessage(
+      dashboardMessage,
+      "Update failed. Please try again.",
+      "error"
+    );
+
+    button.disabled = false;
+    button.textContent =
+      fieldName === "paymentStatus"
+        ? "UPDATE PAYMENT STATUS"
+        : "UPDATE APPLICATION STATUS";
+  }
+}
+
+document.querySelectorAll("[data-tab]").forEach(button => {
+  button.addEventListener("click", () => {
+    activeTab = button.dataset.tab;
+    renderApplications();
+  });
+});
+
+searchBox.addEventListener("input", renderApplications);
+
+</script>
+
+</body>
+</html>
