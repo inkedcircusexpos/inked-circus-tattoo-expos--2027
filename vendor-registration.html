@@ -14,11 +14,45 @@ main{max-width:800px;margin:25px auto;padding:22px;background:#1b1b1b;border-rad
 label{display:block;margin:15px 0 7px;font-weight:bold}
 input,select,textarea{width:100%;padding:12px;background:#292929;color:white;border:1px solid #555;border-radius:6px}
 textarea{min-height:90px}
-button{width:100%;padding:15px;margin-top:22px;background:#d5a33b;border:0;border-radius:6px;font-weight:bold}
+button{width:100%;padding:15px;margin-top:22px;background:#d5a33b;border:0;border-radius:6px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.6}
 small{color:#bbb}
 #message{padding:12px;margin-top:15px}
 footer{text-align:center;color:#aaa;padding:20px}
+.pricing-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:15px;
+margin:18px 0;
+}
+.price-card{
+background:#242424;
+border:1px solid #d5a33b;
+border-radius:9px;
+padding:20px;
+text-align:center;
+}
+.price-card h3{
+color:#d5a33b;
+margin:0 0 12px;
+font-size:19px;
+}
+.price-card .price{
+color:#fff;
+font-size:25px;
+font-weight:bold;
+margin:10px 0;
+}
+.price-card p{
+color:#ccc;
+font-size:14px;
+margin:7px 0;
+}
+.note{color:#bbb;font-size:13px;line-height:1.5}
+@media(max-width:600px){
+main{margin:15px;padding:18px}
+.pricing-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -74,13 +108,40 @@ footer{text-align:center;color:#aaa;padding:20px}
 <label>Tour shows you are interested in *</label>
 <textarea name="showsInterested" required></textarea>
 
-<label>Preferred booth size *</label>
+<h2>Premium Vendor Booth Packages</h2>
+<p class="note">Choose your preferred premium vendor booth package.</p>
+
+<div class="pricing-grid">
+
+<div class="price-card">
+<h3>PREMIUM SINGLE</h3>
+<p>Premium Vendor Booth</p>
+<p>8 ft × 8 ft</p>
+<div class="price">CAD $550</div>
+</div>
+
+<div class="price-card">
+<h3>PREMIUM SOLO</h3>
+<p>Premium Vendor Booth</p>
+<p>8 ft × 10 ft</p>
+<div class="price">CAD $650</div>
+</div>
+
+</div>
+
+<label>Preferred Booth Package *</label>
 <select name="boothSize" required>
-<option value="">Choose one</option>
-<option>8 ft × 8 ft</option>
-<option>8 ft × 10 ft</option>
-<option>Other / To be discussed</option>
+<option value="">Choose your premium booth package</option>
+<option value="Premium Single (8 ft x 8 ft) - CAD $550">Premium Single — 8 ft × 8 ft — CAD $550</option>
+<option value="Premium Solo (8 ft x 10 ft) - CAD $650">Premium Solo — 8 ft × 10 ft — CAD $650</option>
+<option value="Other / To be discussed">Other / To be discussed</option>
 </select>
+
+<p class="note">
+Prices shown are the listed package prices.
+Booth availability and booking confirmation will be
+confirmed by the INKED CIRCUS team.
+</p>
 
 <label>Electrical access required? *</label>
 <select name="electrical" required>
