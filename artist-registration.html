@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>INKED CIRCUS 2027 | Artist Registration</title>
-
 <style>
 * { box-sizing: border-box; }
 body {
@@ -115,7 +114,6 @@ footer {
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -124,7 +122,6 @@ footer {
 </header>
 
 <main class="container">
-
 <h2>Artist Application</h2>
 <p class="note">
 Welcome to the INKED CIRCUS 2027 Tour.
@@ -265,7 +262,6 @@ SUBMIT ARTIST APPLICATION
 </button>
 
 <div id="message" role="status" aria-live="polite"></div>
-
 </form>
 </main>
 
@@ -274,11 +270,9 @@ INKED CIRCUS 2027 TOUR<br>
 Artist Registration
 </footer>
 
-<!-- EmailJS browser library -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
 
 <script type="module">
-
 import { initializeApp } from
 "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
@@ -290,7 +284,6 @@ import {
 } from
 "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-// FIREBASE CONNECTION
 const firebaseConfig = {
   apiKey: "AIzaSyCo-un_kxHZOVuFIQveJh97Xwh5feoLpyk",
   authDomain: "inked-circus-registration2027.firebaseapp.com",
@@ -305,7 +298,7 @@ const db = getFirestore(app);
 
 // EMAILJS SETTINGS
 const EMAILJS_SERVICE_ID = "Walker22136840";
-const EMAILJS_TEMPLATE_ID = "template_2rcwqfm";
+const EMAILJS_TEMPLATE_ID = "template_yxvo5rb";
 const EMAILJS_PUBLIC_KEY = "4LSyeiDeIGlnKvarp";
 
 if (window.emailjs) {
@@ -319,7 +312,6 @@ const message = document.getElementById("message");
 const button = document.getElementById("submitButton");
 
 form.addEventListener("submit", async (event) => {
-
   event.preventDefault();
 
   const data = new FormData(form);
@@ -357,16 +349,14 @@ form.addEventListener("submit", async (event) => {
   };
 
   try {
-
-    // FIRST: SAVE APPLICATION TO FIREBASE
+    // SAVE APPLICATION TO FIREBASE
     await addDoc(
       collection(db, "artist_registrations"),
       application
     );
 
-    // SECOND: SEND ADMIN EMAIL NOTIFICATION
+    // SEND ADMIN EMAIL NOTIFICATION
     try {
-
       if (!window.emailjs) {
         throw new Error("EmailJS library did not load.");
       }
@@ -395,12 +385,10 @@ form.addEventListener("submit", async (event) => {
       );
 
       console.log("Admin email notification sent.");
-
     } catch (emailError) {
       console.error("Email notification failed:", emailError);
     }
 
-    // APPLICATION IS SAVED EVEN IF EMAIL NOTIFICATION FAILS
     message.textContent =
       "Your application has been submitted successfully! Thank you for applying to INKED CIRCUS 2027.";
 
@@ -408,7 +396,6 @@ form.addEventListener("submit", async (event) => {
     form.reset();
 
   } catch (error) {
-
     console.error("Submission error:", error);
 
     message.textContent =
@@ -417,14 +404,10 @@ form.addEventListener("submit", async (event) => {
     message.style.background = "#662222";
 
   } finally {
-
     button.disabled = false;
     button.textContent = "SUBMIT ARTIST APPLICATION";
-
   }
-
 });
-
 </script>
 
 </body>
