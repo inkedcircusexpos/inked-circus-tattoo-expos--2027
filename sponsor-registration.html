@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sponsor Application | INKED CIRCUS 2027</title>
+<meta name="description" content="Partner with INKED CIRCUS 2027 as a sponsor. Explore presenting, platinum, gold, silver, city and promotional partnership opportunities across our tattoo expo tour.">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101010;color:#fff;font:16px Arial}
@@ -14,11 +15,15 @@ main{max-width:800px;margin:25px auto;padding:22px;background:#1b1b1b;border-rad
 label{display:block;margin:15px 0 7px;font-weight:bold}
 input,select,textarea{width:100%;padding:12px;background:#292929;color:white;border:1px solid #555;border-radius:6px}
 textarea{min-height:90px}
-button{width:100%;padding:15px;margin-top:22px;background:#d5a33b;border:0;border-radius:6px;font-weight:bold}
+button{width:100%;padding:15px;margin-top:22px;background:#d5a33b;border:0;border-radius:6px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.6}
 small{color:#bbb}
 #message{padding:12px;margin-top:15px}
 footer{text-align:center;color:#aaa;padding:20px}
+@media(max-width:600px){
+main{margin:15px;padding:18px}
+header{padding:25px 15px}
+}
 </style>
 </head>
 <body>
@@ -98,7 +103,7 @@ I confirm the information is accurate.
 </label>
 
 <button id="b" type="submit">SUBMIT APPLICATION</button>
-<div id="message" role="status"></div>
+<div id="message" role="status" aria-live="polite"></div>
 </form>
 </main>
 
